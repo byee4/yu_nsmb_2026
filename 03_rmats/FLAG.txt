@@ -1,0 +1,1 @@
+/tscc/nfs/home/bay001/projects/tao_circrna_20240812/permanent_data/nextflow_rnaseq/star_salmon/HEK_FLAG_1.markdup.sorted.bam,/tscc/nfs/home/bay001/projects/tao_circrna_20240812/permanent_data/nextflow_rnaseq/star_salmon/HEK_FLAG_2.markdup.sorted.bam,/tscc/nfs/home/bay001/projects/tao_circrna_20240812/permanent_data/nextflow_rnaseq/star_salmon/HEK_FLAG_3.markdup.sorted.bam

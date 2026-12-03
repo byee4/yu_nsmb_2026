@@ -1,0 +1,7 @@
+samples	condition	protein	batch
+HEK_siNT_1	KD	NT	2
+HEK_siNT_2	KD	NT	2
+HEK_siNT_3	KD	NT	2
+HEK_siRBM15_1	KD	RBM15	2
+HEK_siRBM15_2	KD	RBM15	2
+HEK_siRBM15_3	KD	RBM15	2

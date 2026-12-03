@@ -1,0 +1,64 @@
+# Example circRNA with differential expression
+comment: circRNA with differential expression
+workdir: /tscc/nfs/home/bay001/projects/tao_circrna_20240812/permanent_data/RBM15_OE_KD_rar11_N2A
+menifest: /tscc/nfs/home/bay001/projects/tao_circrna_20240812/permanent_data/RBM15_OE_KD_rar11_N2A/RBM15_OE_KD_rar11_N2A.csv
+
+GFF: <co-author copy of GENCODE vM25 basic annotation .gff3; path removed>
+GTF: <co-author copy of GENCODE vM25 basic annotation .gtf; path removed>
+GENOMEFA: /tscc/projects/ps-yeolab3/bay001/annotations/mm10/mm10.fa
+GENOMEFAI: /tscc/projects/ps-yeolab3/bay001/annotations/mm10/mm10.fa.fai
+BWA_INDEX: /tscc/projects/ps-yeolab3/bay001/annotations/mm10/mm10.fa
+HISAT_INDEX: /tscc/projects/ps-yeolab3/bay001/annotations/mm10/hisat2_vM25/mm10
+STAR_INDEX: /tscc/projects/ps-yeolab3/bay001/annotations/mm10/star_2_7_6a_gencode25_sjdb/
+INDEX_NAME: mm10_vM25
+
+
+READ1_ADAPTOR: /tscc/projects/ps-yeolab4/software/circstamp/a7c4316/examples/nextera.fasta
+READ2_ADAPTOR:  /tscc/projects/ps-yeolab4/software/circstamp/a7c4316/examples/nextera.fasta
+
+# settings for Ciri
+CIRICONFIG: /tscc/projects/ps-yeolab4/software/circstamp/a7c4316/examples/ciriconfig_full_mm10.yaml
+CIRCRIP_PATH: <co-author path removed>  # potentially unused
+LIBRARY_TYPE: 0 #Library type, 0: unstranded, 1: read1 match the sense strand, 2: read1 match the antisense strand (default: 0)
+
+# ANALYSIS # cut -f 1,2 genome.fa.fai > chrom.sizes
+CHROM_SIZE: /tscc/projects/ps-yeolab3/bay001/annotations/mm10/mm10.chrom.sizes
+ANNOTATOR_SPECIES: gencode
+GTFDB: /tscc/projects/ps-yeolab3/bay001/annotations/mm10/gencode_vM25/gencode.vM25.annotation.gtf.db
+edit_thres: 0.9999
+EXPAND_LEN: 30
+
+# circRIP
+SCRIPT_PATH: /tscc/projects/ps-yeolab4/software/circstamp/a7c4316/bin/circSTAMP_pipe/scripts/
+
+
+RIP_comparison: # Here you specify what to use a background and what to use as input, these names have to be in manifest['Sample']
+fit_overdispersion_from: 
+
+# STAMP
+STAMP:
+
+STAMP_control:
+
+external_stamp_control:
+
+# differential expression and shit
+circ_de:
+  RBM15_vs_FLAG:
+    case:
+      - RBM15_1
+      - RBM15_2
+      - RBM15_3
+    ctrl:
+      - FLAG_1
+      - FLAG_2
+      - FLAG_3
+  siRBM15_vs_siNT:
+    case:
+      - siRBM15_1
+      - siRBM15_2
+      - siRBM15_3
+    ctrl:
+      - siNT_1
+      - siNT_2
+      - siNT_3
