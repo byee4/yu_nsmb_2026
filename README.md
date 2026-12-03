@@ -36,7 +36,7 @@ records titled with the paper title.
 | `03_rmats/run_*.sh`, `{FLAG,RBM15,siNT,siRBM15}.txt` | rMATS 4.3.0 (module `rmats/4.3.0`), paired, `fr-firststrand`, GENCODE v40: RBM15_vs_FLAG, siRBM15_vs_siNT, siNT_vs_FLAG, siNT_vs_siRBM15, RBM15_vs_siRBM15 | Methods rMATS; Extended Data Fig. 5a,b |
 | `03_rmats/summarize.py` | Filters rMATS output (FDR < 0.05, \|dPSI\| >= 0.1 by default), writes `significant_*` tables and summary counts | Extended Data Fig. 5a,b |
 | `03_rmats/overlap_rmats_results.ipynb` | Overlaps significant skipped-exon events between comparisons and with parent genes / positions of RBM15 positively regulated circRNAs (Venn plots) | Extended Data Fig. 5a,b (probable) |
-| `04_eclip_metagene/metagene.ipynb`, `plot_metagene.ipynb` | RBM15 and SRSF1 eCLIP (ENCODE K562 Skipper bigWigs, ENCSR196INN and ENCSR432XUP) signal in 150-nt windows around BSJs / flanking exon boundaries of the 760 RBM15-regulated circRNAs and around 893 significant skipped exons (siRBM15_vs_siNT); IP minus input | Extended Data Fig. 6e (probable) |
+| `04_eclip_metagene/metagene.ipynb`, `plot_metagene.ipynb` | RBM15 and SRSF1 eCLIP (ENCODE K562 Skipper bigWigs, ENCSR196INN and ENCSR432XUP) signal in 150-nt windows around BSJs / flanking exon boundaries of the 760 RBM15-regulated circRNAs and around 893 significant skipped exons (siRBM15_vs_siNT); IP minus input | Extended Data Fig. 6e (confirmed: `RBM15_IP1`, `SRSF1_IP1`) |
 | `05_rbm15_guide_design/guide_designer.py`, `inputs/circ.txt` | Finds the highest-eCLIP-enrichment 50-nt site inside RBM15 reproducible windows (K562) on given circRNAs and designs 20-nt guides | Fig. 5f-i guide sites (probable) |
 | `06_ciriquant_n2a/RBM15_OE_KD_rar11_N2A.{csv,sh,yaml}` | circSTAMP pipeline (module `circstamp/a7c4316`: skewer, HISAT2, CIRI2, CIRIquant) on N2A RBM15 OE/KD circRNA-seq, mm10 + GENCODE vM25; includes the replicate DE definitions | GSE277896 N2A GTFs (confirmed); Fig. 7d-f, Extended Data Fig. 8d, Supplementary Table 5 inputs |
 | `07_geo_processed/parse_processed_file.ipynb` | Subsets the merged Salmon transcript counts to the RBM15 OE/KD samples | GSE314433 `salmon.merged.transcript_counts.tsv.gz` (confirmed) |
@@ -51,8 +51,12 @@ records titled with the paper title.
 - **Sample identity (total RNA-seq)**: nf-core sample names (`HEK_RBM15_1`, ...) agree with the FASTQ names in
   `GEO/RBM15_KD_OE_total_RNAseq/raw` (`HEK_RBM15_1_rz_S16`, ...); read counts in the Trim Galore reports equal FASTQ read counts
   (HEK_RBM15_1 60,566,461; HEK_siRBM15_2 37,385,993).
-- Extended Data Figs. 4, 5 and 6e: the code reproduces the analysis described by the main-text call-outs, but the figure
+- Extended Data Figs. 4 and 5: the code reproduces the analysis described by the main-text call-outs, but the figure
   images could not be compared; these are labelled probable.
+- Extended Data Fig. 6e (confirmed): `metagene.ipynb` writes `{RBP}_{IP}_subtract_normalized_4panel.svg`. The published
+  panel is `RBM15_IP1` and `SRSF1_IP1` (IP minus input, ENCODE K562): region counts (634 / 760 / 760 / 631 circRNA,
+  893 skipped exons), y-axis ranges (0.004 and 0.005) and curve shapes match. IP2 differs (RBM15 axis to 0.007; SRSF1
+  upstream-exon tail higher). Panel titles and the "rmats" to "SE" legend were relabelled after export.
 
 ### Tools and versions (from outputs)
 
