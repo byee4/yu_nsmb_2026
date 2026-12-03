@@ -95,6 +95,8 @@ author's working copy).
   B. Yee's adaptation of the metadensity notebook (`9_circle_metadensity-HepG2_KDonly.ipynb`) was left out: its last saved
   state is SRSF1 K562, with bins by DE score (KD 1632 / 22, OV 664 / 359; up to 2000 sampled per bin) that do not match the
   paper's description for Fig. 7a. The Methods numbers (614, 4) come from H.-L. Her's notebook (see co-author table).
+  That notebook (saved 2025-12-05, SRSF1 K562, rMATS skipped-exon metagene code) is an earlier version of the Extended Data Fig. 6e
+  analysis, superseded by `04_eclip_metagene/metagene.ipynb` and `plot_metagene.ipynb` (IP minus input); the ED6e link stays probable.
 - **RBM15 circRNA list.** `RBM15_pos_regulated_circRNAs.bed` and the metagene inputs hold 755 positive and 5 negative circRNAs
   (755 + 5 = 760 in `metagene.ipynb`); Results states "730 of 756 circRNAs" (Results, "RBM15 is a conserved circRNA regulator").
 - **Methods wording.** The Methods ("rRNA-depleted total RNA-seq and analysis") say reads "were trimmed using trimmomatic (cutadapt
