@@ -1,0 +1,32 @@
+name: rMATS loading unit tests
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install test runtime
+        run: python -m pip install pytest==9.2.0 coverage==7.18.0 pandas==3.1.2 numpy==2.5.5 matplotlib==3.11.2 seaborn==0.13.2 pybedtools==0.12.1
+      - name: Run rMATS loading unit tests
+        env:
+          TMPDIR: ${{ runner.temp }}
+          MPLCONFIGDIR: ${{ runner.temp }}/matplotlib
+          COVERAGE_FILE: ${{ runner.temp }}/rmats-coverage
+        run: python -m coverage run --source=03_rmats -m pytest -q -p no:cacheprovider tests/test_rmats_loading_contracts.py
+      - name: Report rMATS source coverage
+        env:
+          COVERAGE_FILE: ${{ runner.temp }}/rmats-coverage
+        run: python -m coverage report
