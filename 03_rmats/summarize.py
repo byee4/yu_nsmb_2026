@@ -22,7 +22,15 @@ from collections import Counter
 import pybedtools as bt
 
 def parse_arguments():
-    """Parse command line arguments."""
+    """Parse the summarizer's input/output paths and significance thresholds.
+
+    Returns:
+        argparse.Namespace with input_dir, output_dir, and floating-point fdr
+        and dPSI values. input_dir is required; other options have CLI defaults.
+
+    Raises:
+        SystemExit: For --help, invalid arguments, or a missing input_dir.
+    """
     parser = argparse.ArgumentParser(description='Summarize rMATS 4.3 output files')
     parser.add_argument('--input_dir', required=True, help='Directory containing rMATS output files')
     parser.add_argument('--output_dir', default='rmats_summary', help='Directory to save summary results')
@@ -32,7 +40,16 @@ def parse_arguments():
     return parser.parse_args()
 
 def load_rmats_file(filepath):
-    """Load an rMATS output file into a pandas DataFrame."""
+    """Load a header-bearing, tab-delimited rMATS output table.
+
+    Args:
+        filepath: String or path-like location of the rMATS table.
+
+    Returns:
+        pandas.DataFrame preserving input fields with pandas type inference.
+        Returns None with a printed diagnostic when the path is absent or the
+        table cannot be read or parsed.
+    """
     if not os.path.exists(filepath):
         print(f"Warning: File {filepath} doesn't exist")
         return None
