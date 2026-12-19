@@ -73,8 +73,11 @@ class ReadDensity(Density):
             return [np.NaN] * abs(start - end)
             
 def coords_from_circ(circ_string):
-    """
-    Converts circRNA type coordinates (eg. chr15:101235082|101235577) to bedtool
+    """Convert circ_string into a single BED interval.
+
+    circ_string is chromosome:start|end with a 1-based inclusive start/end.
+    Subtract one from start and retain end to produce a zero-based half-open
+    pybedtools.BedTool. Invalid delimiters or coordinates raise parsing errors.
     """
     chrom, position = circ_string.split(':')
     start, end = position.split('|')
@@ -123,15 +126,12 @@ def find_average_max_position(data_list):
 
 
 def get_sequence(fasta_file, chromosome, start, end, strand='+'):
-    """
-    Fastest method using pyfaidx.
-    
-    Args:
-        fasta_file: Path to GRCh38 FASTA file
-        chromosome: Chromosome name (e.g., 'chr1', '1')
-        start: Start position (1-based)
-        end: End position (1-based, inclusive)
-        strand: '+' or '-'
+    """Return a strand-oriented sequence from an indexed FASTA reference.
+
+    fasta_file is the reference path and chromosome names its record. start
+    and end are 1-based inclusive coordinates. strand is + or -; minus
+    returns the reverse complement. Return a string; reference and coordinate
+    errors propagate. pyfaidx may create a local reference index.
     """
     genome = Fasta(fasta_file)
     

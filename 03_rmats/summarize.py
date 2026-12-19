@@ -63,9 +63,16 @@ def load_rmats_file(filepath):
         return None
 
 def get_significant_events(df, fdr_threshold, dpsi_threshold, event_type, subset=True):
-    """
-    Filter dataframe for significant events based on FDR and delta PSI thresholds.
-    Returns filtered dataframe and counts of up/down regulated events.
+    """Filter rMATS events by FDR and absolute inclusion-level difference.
+
+    df is a DataFrame with FDR, IncLevelDifference and ID. Retain FDR strictly
+    below fdr_threshold and absolute difference at least dpsi_threshold.
+    event_type labels the saved significant TSV. subset additionally merges
+    overlapping junction regions using inclusion counts and bedtools; set
+    False to keep all qualifying rows. Return (filtered_frame, counts), with
+    up, down and total counts. Empty input yields (None, zero counts).
+    A missing difference column yields the FDR-filtered rows and zero
+    directional counts. Input/output and annotation errors propagate.
     """
     if df is None or df.empty:
         return None, {'up': 0, 'down': 0, 'total': 0}
@@ -101,17 +108,11 @@ def get_significant_events(df, fdr_threshold, dpsi_threshold, event_type, subset
         return sig_df, {'up': 0, 'down': 0, 'total': len(sig_df)}
 
 def get_avg_inclusion_count(row):
-    """
-    get total average inclusion count across a row
+    """Return mean inclusion-junction counts across both conditions.
 
-    Parameters
-    ----------
-    row : pandas.core.series.Series
-
-    Returns
-    -------
-    The average inclusion junction count across all samples
-    (N reps, 2 conditions)
+    row is a pandas Series with IJC_SAMPLE_1 and IJC_SAMPLE_2 containing
+    comma-delimited integer replicate counts. Average all replicates equally.
+    Return None if either column is absent; invalid counts raise ValueError.
     """
     if 'IJC_SAMPLE_1' in row.index and 'IJC_SAMPLE_2' in row.index: # from rmats
         s1_replicates = row['IJC_SAMPLE_1'].split(',')
@@ -125,19 +126,13 @@ def get_avg_inclusion_count(row):
         return all_reps_sum / float(all_reps_num)
 
 def get_jx_region_as_interval(row, x, event):
-    """
-    returns a BedTools interval given an rmats annotation row spanning
-    from the upstream-end to the downstream-start.
+    """Return a BED6 junction interval for an rMATS annotation row.
 
-    Parameters
-    ----------
-    row : pandas.core.series.Series
-        single row of a rMATS file
-    x : basestring
-        name given to the bedtools interval
-    Returns
-    -------
-    pybedtools.BedTool.Interval
+    row supplies chr, strand and event-specific rMATS coordinate columns; x
+    is the interval name and event is SE, MXE, RI, A3SS or A5SS. SE/MXE/RI
+    span upstreamEE to downstreamES. A3SS uses flankingEE to shortES on plus
+    and shortEE to flankingES on minus; A5SS reverses those choices. Return
+    the pybedtools interval, or -1 for unsupported event names.
     """
     if event == 'SE' or event == 'MXE' or event == 'RI':
         interval = bt.create_interval_from_list(
@@ -228,7 +223,14 @@ def subset_events(starting_df, e, t='rmats'):
     return final_subset
 
 def create_summary_plots(results, output_dir, fdr, dpsi):
-    """Create summary plots for rMATS results."""
+    """Write rMATS count and volcano plots under output_dir.
+
+    results maps event types to df and counts entries (up, down, total).
+    fdr and dpsi mark significance boundaries, using FDR < fdr and absolute
+    difference >= dpsi. Write significant_events_barplot.png and one volcano
+    PNG per nonempty event table with IncLevelDifference. The table gains a
+    significant column. Return None; plotting and filesystem errors propagate.
+    """
     os.makedirs(output_dir, exist_ok=True)
     
     # Extract event types and counts
@@ -288,7 +290,13 @@ def create_summary_plots(results, output_dir, fdr, dpsi):
             plt.close()
 
 def generate_summary_table(results, output_dir):
-    """Generate summary table as CSV and return as string."""
+    """Save and format event counts from results.
+
+    results maps event types to df and counts entries; counts contains up,
+    down and total. output_dir must exist and receives rmats_summary.csv.
+    Return a display string containing the same counts. File and schema
+    errors propagate.
+    """
     summary_data = []
     
     for event_type, data in results.items():
